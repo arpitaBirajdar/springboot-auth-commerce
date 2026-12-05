@@ -7,7 +7,7 @@ import org.techpulse.regloginesldemo.client.Auth0ManagementClient;
 import org.techpulse.regloginesldemo.dto.LoginRequest;
 import org.techpulse.regloginesldemo.dto.LoginResponse;
 import org.techpulse.regloginesldemo.dto.RegisterRequest;
-import com.example.digitalcommerce.dto.RegisterResponse;
+import org.techpulse.regloginesldemo.dto.RegisterResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
@@ -37,11 +37,13 @@ public class AuthService {
                     request.getPassword()
             );
 
-            return new RegisterResponse(
+            RegisterResponse registerResponse = new RegisterResponse(
                     "Customer registered successfully",
                     request.getEmail(),
                     userId
             );
+            return registerResponse;
+
         } catch (RestClientResponseException exception) {
             if (exception.getStatusCode().value() == HttpStatus.CONFLICT.value()) {
                 throw new EmailAlreadyExistsException();
@@ -65,15 +67,18 @@ public class AuthService {
             );
 
             String accessToken = (String) tokens.get("access_token");
+
+
             Map<String, Object> userInfo = auth0LoginClient.getUserInfo(accessToken);
 
-            return new LoginResponse(
+            LoginResponse loginResult = new LoginResponse(
                     (String) userInfo.get("sub"),
                     accessToken,
                     (String) tokens.get("refresh_token"),
                     (String) tokens.get("token_type"),
                     ((Number) tokens.get("expires_in")).longValue()
             );
+            return loginResult;
         } catch (RestClientResponseException exception) {
             int status = exception.getStatusCode().value();
             String details = exception.getResponseBodyAsString()
