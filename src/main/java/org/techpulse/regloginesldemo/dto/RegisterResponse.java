@@ -1,5 +1,4 @@
-
-package com.example.digitalcommerce.dto;
+package org.techpulse.regloginesldemo.dto;
 
 import lombok.Getter;
 import lombok.Setter;

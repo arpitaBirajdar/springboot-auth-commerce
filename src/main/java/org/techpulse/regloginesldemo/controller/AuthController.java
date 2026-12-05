@@ -1,5 +1,4 @@
 package org.techpulse.regloginesldemo.controller;
-
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -8,8 +7,11 @@ import org.springframework.web.bind.annotation.*;
 import org.techpulse.regloginesldemo.dto.LoginRequest;
 import org.techpulse.regloginesldemo.dto.LoginResponse;
 import org.techpulse.regloginesldemo.dto.RegisterRequest;
+import org.techpulse.regloginesldemo.dto.RegisterResponse;
 import org.techpulse.regloginesldemo.services.AuthService;
-import com.example.digitalcommerce.dto.RegisterResponse;
+
+
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
