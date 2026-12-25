@@ -19,6 +19,10 @@ public class RegisterRequest {
     @NotBlank(message = "Last name is required")
     private String lastName;
 
+    private String address1;
+    private String address2;
+    private Long zipCode;
+
     @NotBlank(message = "Email is required")
     @Email(message = "Please provide a valid email")
     private String email;

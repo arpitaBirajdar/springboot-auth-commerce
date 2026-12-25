@@ -14,4 +14,5 @@ public class RegisterResponse {
     private String message;
     private String email;
     private String auth0UserId;
+    private String commerceUserId;
 }
