@@ -28,7 +28,7 @@
     </scm>
     <properties>
         <java.version>17</java.version>
-        <commercetools.version>20.4.0</commercetools.version>
+        <commercetools.version>20.6.0</commercetools.version>
     </properties>
 
     <dependencies>
@@ -76,8 +76,6 @@
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
-
-        <!-- Source: https://mvnrepository.com/artifact/com.commercetools.sdk/commercetools-sdk-java-api-base -->
         <!-- commercetools Java SDK -->
         <dependency>
             <groupId>com.commercetools.sdk</groupId>
@@ -85,18 +83,14 @@
             <version>${commercetools.version}</version>
         </dependency>
 
-        <!-- commercetools HTTP Client -->
+        <!-- HTTP Client -->
         <dependency>
             <groupId>com.commercetools.sdk</groupId>
             <artifactId>commercetools-http-client</artifactId>
             <version>${commercetools.version}</version>
         </dependency>
-        <!-- Source: https://mvnrepository.com/artifact/com.commercetools.sdk.jvm.core/commercetools-models -->
-        <dependency>
-            <groupId>com.commercetools.sdk.jvm.core</groupId>
-            <artifactId>commercetools-models</artifactId>
-            <version>2.9.0</version>
-        </dependency>
+
+
     </dependencies>
 
     <build>

@@ -24,15 +24,15 @@ public class AuthService {
     private final Auth0ManagementClient auth0ManagementClient;
     private final Auth0LoginClient auth0LoginClient;
 
-    private final CommercetoolsCustomerService customerService;
+    private final CommerceToolsCustomerService customerService;
 
-    public AuthService(Auth0ManagementClient auth0ManagementClient, Auth0LoginClient auth0LoginClient, CommercetoolsCustomerService customerService) {
+    public AuthService(Auth0ManagementClient auth0ManagementClient, Auth0LoginClient auth0LoginClient, CommerceToolsCustomerService commerceToolsCustomerService) {
         this.auth0ManagementClient = auth0ManagementClient;
         this.auth0LoginClient = auth0LoginClient;
-        this.customerService = customerService;
+        this.customerService = commerceToolsCustomerService;
     }
 
-    public ResponseEntity<ApiSuccessResponse> register(RegisterRequest request) {
+    public RegisterResponse register(RegisterRequest request) {
         try {
             String userId = auth0ManagementClient.createUser(
                     request.getFirstName(),
@@ -40,12 +40,12 @@ public class AuthService {
                     request.getEmail(),
                     request.getPassword()
             );
-            RegisterResponse customerCommercetools = customerService.createCustomerProfile(userId, request);
+
             
             RegisterResponse registerResponse = new RegisterResponse(
                     "Customer registered successfully",
                     request.getEmail(),
-                    userId
+                    userId,"just a placeholder for commerce user id"
             );
             return registerResponse;
 
